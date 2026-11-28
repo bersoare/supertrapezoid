@@ -3,7 +3,7 @@
 
 //go:build cgo && !purego
 
-package supertrapezoid
+package main
 
 import (
 	"fmt"
@@ -76,9 +76,16 @@ func BenchmarkCgo(b *testing.B) {
 	})
 
 	b.Run("SIMD-256", func(b *testing.B) {
+		var result float64
+
+		for range 300 {
+			result = cgo.TrapezoidSIMDAVX256Cgo(trapezoid.Lower, trapezoid.Upper, 1000000000)
+		}
+
+		b.ResetTimer()
+
 		for _, tc := range testCases {
 			b.Run(fmt.Sprintf("%d", tc), func(b *testing.B) {
-				var result float64
 				withPerfMetrics(b, func() {
 					result = cgo.TrapezoidSIMDAVX256Cgo(trapezoid.Lower, trapezoid.Upper, tc)
 				})
