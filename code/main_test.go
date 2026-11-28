@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright Bernardo Soares
 
-package supertrapezoid
+package main
 
 import (
 	"testing"
@@ -19,11 +19,6 @@ var (
 
 func withPerfMetrics(b *testing.B, f func()) {
 	var g perf.Group
-
-	// warmup
-	for range 3 {
-		f()
-	}
 
 	g.Add(perf.CPUCycles)
 	g.Add(perf.Instructions)
@@ -55,6 +50,7 @@ func withPerfMetrics(b *testing.B, f func()) {
 		ipc := instVal / cyclesVal
 		b.ReportMetric(ipc, "IPC")
 	}
+
 	b.ReportMetric(cacheMissesVal/float64(b.N), "cache-misses/op")
 
 }
