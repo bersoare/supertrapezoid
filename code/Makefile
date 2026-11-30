@@ -8,8 +8,6 @@ clean:
 	rm -rf purego/profile
 	rm -rf cgo/asm.txt
 	rm -rf cgo/profile
-	rm -rf results/*.txt
-	rm -rf results/*.png
 
 test: test-purego test-cgo
 
@@ -35,18 +33,18 @@ bench-cgo-base: build-cgo
 	cgo/supertrapezoid.test -test.bench="Cgo" -test.short -test.benchmem -test.benchtime=1500x $(BENCH_ARGS) $(OUTPUT_ARGS)
 
 bench-purego-base: build-purego
-	GOAMD64=v3 purego/supertrapezoid.test -test.bench="PureGo" -test.short -test.benchmem -test.benchtime=1500x $(BENCH_ARGS) $(OUTPUT_ARGS)
+	GOAMD64=v3 purego/supertrapezoid.test -test.bench="PureGo" -test.short -test.benchmem -test.benchtime=$(BENCHTIME)x $(BENCH_ARGS) $(OUTPUT_ARGS)
 
 OUTPUT_FILE := results/results.txt
-bench-json: OUTPUT_ARGS += | go tool test2json | tee -a $(OUTPUT_FILE).json
-bench-json: build bench-cgo-base bench-purego-base
-
+BENCHTIME=1500
 bench-all: OUTPUT_ARGS += | tee -a $(OUTPUT_FILE)
 bench-all: build bench-cgo-base bench-purego-base
 
+BENCHTIME=20
 bench-cgo-profile: BENCH_ARGS += -test.cpuprofile cgo/profile
 bench-cgo-profile: build-cgo bench-cgo-base
 
+BENCHTIME=20
 bench-purego-profile: BENCH_ARGS += -test.cpuprofile purego/profile
 bench-purego-profile: build-purego bench-purego-base
 
