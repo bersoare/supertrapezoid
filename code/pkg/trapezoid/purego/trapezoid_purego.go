@@ -62,7 +62,10 @@ func TrapezoidSIMDPureGo(lower, upper float64, resolution int) float64 {
 	width := v.Len()
 
 	// prepare step index grids directly inside CPU registers
-	steps := [2]float64{0, 1}
+	steps := make([]float64, v.Len())
+	for i := range v.Len() {
+		steps[i] = float64(i)
+	}
 
 	// step indexes, like a "lane id".
 	// in scalar code, this is the id that walks
