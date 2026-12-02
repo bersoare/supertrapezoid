@@ -70,7 +70,7 @@ func BenchmarkPureGo(b *testing.B) {
 	})
 
 	b.Run("SIMD-portable", func(b *testing.B) {
-		for _, tc := range testCases {
+		for _, tc := range testCasesSimd {
 			b.Run(fmt.Sprintf("%d", tc), func(b *testing.B) {
 				var result float64
 				withPerfMetrics(b, func() {
@@ -83,7 +83,7 @@ func BenchmarkPureGo(b *testing.B) {
 	})
 
 	b.Run("SIMD-128", func(b *testing.B) {
-		for _, tc := range testCases {
+		for _, tc := range testCasesSimd {
 			b.Run(fmt.Sprintf("%d", tc), func(b *testing.B) {
 				var result float64
 				withPerfMetrics(b, func() {
@@ -103,7 +103,7 @@ func BenchmarkPureGo(b *testing.B) {
 		}
 
 		b.ResetTimer()
-		for _, tc := range testCases {
+		for _, tc := range testCasesSimd {
 			b.Run(fmt.Sprintf("%d", tc), func(b *testing.B) {
 				withPerfMetrics(b, func() {
 					result = purego.TrapezoidArchSIMD256PureGo(trapezoid.Lower, trapezoid.Upper, tc)
