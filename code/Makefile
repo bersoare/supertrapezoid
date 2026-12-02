@@ -48,6 +48,9 @@ BENCHTIME=20
 bench-purego-profile: BENCH_ARGS += -test.cpuprofile purego/profile
 bench-purego-profile: build-purego bench-purego-base
 
+bench-csv: bench-all
+	go run .
+
 asm-cgo: build-cgo
 	go tool objdump -s trapezoid cgo/supertrapezoid.test > cgo/asm.txt
 

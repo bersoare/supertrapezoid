@@ -135,24 +135,20 @@ By default, benchmarks run for 50 iterations per benchmark case.
 
 ### Benchmark output
 
-The Makefile supports JSON-formatted benchmark output. Ideal for programatically parsing results:
+The Makefile supports CSV-formatted benchmark output. Ideal for programatically parsing results:
 
 ```bash
 mkdir -p results
-make bench-json
+GODEBUG=asyncpreemptoff=1 GOMAXPROCS=1 taskset -c 14 make bench-csv
 ```
 
-Results are written to timestamped files under `results/`.
+Results are written to files under `results/`.
 
 Additional benchmark arguments can be supplied through `BENCH_ARGS`, while output configuration can be controlled through `OUTPUT_ARGS`.
 
 #### Core pinning
 
 To pin the execution to a certain cpu thread, wrap the command with `GOMAXPROCS=1 taskset -c 14`
-
-### Bench cases
-
-write the bench cases here
 
 ## Performance Analysis
 
@@ -243,7 +239,7 @@ The Makefile provides a collection of targets for managing the experimental work
 | `build-purego` | Build Pure Go test binaries |
 | `build-cgo` | Build CGO test binaries |
 | `bench` | Build and run both benchmark suites |
-| `bench-json` | Run benchmarks with JSON output |
+| `bench-csv` | Run benchmarks with csv output |
 | `bench-cgo-profile` | Generate a CGO CPU profile |
 | `bench-purego-profile` | Generate a Pure Go CPU profile |
 | `asm` | Generate assembly output for both configurations |
